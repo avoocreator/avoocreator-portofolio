@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { createOrder } from "@/lib/orders";
+import { createOrder, listOrders } from "@/lib/orders";
 import { requireAdmin } from "@/lib/auth";
 import { ensureSeeded } from "@/lib/seed";
 import { clientIp, isRateLimited, recordHit } from "@/lib/rate-limit";
@@ -65,7 +65,6 @@ export async function GET() {
   }
   try {
     await ensureSeeded();
-    const { listOrders } = await import("@/lib/orders");
     const orders = await listOrders();
     return NextResponse.json({ ok: true, orders });
   } catch {
