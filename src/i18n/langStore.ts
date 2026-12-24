@@ -1,4 +1,4 @@
-/** Store bahasa eksternal — pattern useSyncExternalStore, aman SSR & lint */
+/** Store bahasa eksternal memakai useSyncExternalStore (aman SSR dan lint). */
 import type { Locale } from "./types";
 import { defaultLocale } from "./types";
 

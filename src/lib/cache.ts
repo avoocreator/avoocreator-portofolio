@@ -2,7 +2,7 @@
  * Cache konten di memori server.
  *
  * Kenapa: semua halaman publik `force-dynamic`, jadi tanpa cache setiap kunjungan
- * menjalankan 3–9 query Supabase. Dengan cache ini, query yang sama dijalankan
+ * menjalankan 3 sampai 9 query Supabase. Dengan cache ini, query yang sama dijalankan
  * paling sering sekali per TTL (default 30 detik) per instance server.
  *
  * - Permintaan bersamaan untuk kunci yang sama digabung jadi satu query.

@@ -3,7 +3,7 @@ import type { ToolRef } from "@/data/expertise";
 
 /**
  * Normalisasi daftar perangkat dari database (jsonb) supaya selalu berbentuk
- * ToolRef[] — sambil tetap kompatibel dengan data lama berupa string[]:
+ * ToolRef[], tetap kompatibel dengan data lama berupa string[]:
  *   "figma"  → { name: "Figma", key: "figma" }   (nama diambil dari pustaka ikon)
  *
  * Aturan:

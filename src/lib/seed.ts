@@ -30,9 +30,9 @@ async function tableIsEmpty(table: string): Promise<boolean> {
  * Isi database Supabase dengan data awal (dari src/data) jika belum pernah
  * di-seed. Idempotent: kalau flag sudah ada, tidak melakukan apa-apa.
  * Akun admin awal: dari env ADMIN_USERNAME / ADMIN_PASSWORD kalau diisi (disarankan di produksi);
- * kalau tidak, username "admin" dan password "avoo2026" — segera ganti di menu Akun.
+ * kalau tidak, username "admin" dan password "avoo2026". Segera ganti di menu Akun.
  *
- * TIDAK PERNAH melempar error — selalu kembalikan status supaya halaman
+ * Tidak pernah melempar error, selalu kembalikan status supaya halaman
  * admin bisa menampilkan panduan setup dengan rapi.
  */
 export async function ensureSeeded(): Promise<SeedResult> {

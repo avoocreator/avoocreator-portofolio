@@ -7,7 +7,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * Dipakai dengan SERVICE ROLE KEY yang TIDAK PERNAH dikirim ke browser
  * (nama variabel tanpa NEXT_PUBLIC_ supaya Next.js tidak membocorkannya).
  *
- * Jika env belum diisi, modul TETAP bisa di-import tanpa error —
+ * Jika env belum diisi, modul tetap bisa di-import tanpa error:
  * `supabaseConfigured` bernilai false dan setiap pemanggilan query akan
  * gagal lewat try/catch pemanggil (situs publik memakai data seed fallback,
  * halaman admin menampilkan panduan setup).
@@ -22,7 +22,7 @@ const key =
 
 export const supabaseConfigured = Boolean(url && key);
 
-/** UUID "kosong" — dipakai untuk pola delete-all (tidak ada row yang punya id ini). */
+/** UUID kosong untuk pola delete-all (tidak ada row dengan id ini). */
 export const ZERO_UUID = "00000000-0000-0000-0000-000000000000";
 
 export const db: SupabaseClient = createClient(

@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
-// Akar proyek = folder tempat `next dev` dijalankan. Mencegah Turbopack "tersesat" ke
-// package-lock.json di folder induk (mis. C:\\Users\\nama) — sumber peringatan
-// "ignored package-lock.json" dan kadang ChunkLoadError saat dev.
+// Paksa root proyek ke cwd agar Turbopack tidak mengambil lockfile di folder induk.
 const root = process.cwd();
 
 const nextConfig: NextConfig = {
@@ -12,7 +10,7 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  reactStrictMode: false,
+  reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
     return [
@@ -26,7 +24,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Aset statis di /assets: cache sehari, boleh dipakai ulang sambil diperbarui di latar belakang
         source: "/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },

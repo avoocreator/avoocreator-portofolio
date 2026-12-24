@@ -9,7 +9,7 @@ export interface AdminRecord {
 }
 
 /**
- * Autentikasi admin — tanpa dependency tambahan.
+ * Autentikasi admin tanpa dependency tambahan.
  * - Password di-hash dengan scrypt (salt acak per user).
  * - Session = token HMAC-SHA256 yang disimpan di cookie httpOnly.
  * - Secret session dibuat otomatis sekali & disimpan di DB (tabel Setting),

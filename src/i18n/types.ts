@@ -1,6 +1,6 @@
 export type Locale = "id" | "en";
 
-/** Teks bilingual — dipilih sesuai bahasa aktif */
+/** Teks bilingual sesuai bahasa aktif. */
 export interface L {
   id: string;
   en: string;
